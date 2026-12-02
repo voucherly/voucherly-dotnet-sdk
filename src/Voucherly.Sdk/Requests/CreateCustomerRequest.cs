@@ -43,9 +43,14 @@ public class CreateCustomerRequest : VoucherlyObject
     public DateOnly? BirthDate { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// The ID of the Company this Customer is associated with.
+    /// The ID of the Company this Customer is associated with. A Company that doesn't exist, or of another merchant, answers 404.
     /// </summary>
     public string? CompanyId { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The Company of the Customer, identified by your own company ID, as on a Payment. It is found by <c>referenceId</c>, created with <c>name</c> and <c>joinCode</c> when missing, and renamed when <c>name</c> differs. You cannot specify both <c>company</c> and <c>companyId</c>.
+    /// </summary>
+    public CreatePaymentRequestCompany? Company { get; set { field = value; MarkAssigned(); } }
 
     public Dictionary<string, string>? Metadata { get; set { field = value; MarkAssigned(); } }
 

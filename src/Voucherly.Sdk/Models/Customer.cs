@@ -23,7 +23,7 @@ public class Customer : VoucherlyObject
     public DateTimeOffset Created { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// The date and time the Customer registered on your website, in UTC, as you declared it with <c>registeredAt</c>. Null for the Customers not created through this API.
+    /// The date and time the Customer registered on your website, in UTC, as you declared it with <c>registeredAt</c> when you created or updated it. Null for the Customers not created through this API, until an update declares it.
     /// </summary>
     public DateTimeOffset? Registered { get; set { field = value; MarkAssigned(); } }
 

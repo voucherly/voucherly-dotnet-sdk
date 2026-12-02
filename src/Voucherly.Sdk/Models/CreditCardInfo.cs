@@ -34,4 +34,9 @@ public class CreditCardInfo : VoucherlyObject
     /// The card product type (e.g., "Visa Classic", "Mastercard Gold").
     /// </summary>
     public string? Product { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The identifier the payment gateway gives to the card number, the same on every payment made with that card. It is unique only within the gateway that issued it, so compare two fingerprints only when the payment methods share the gateway. Null when the gateway does not provide one.
+    /// </summary>
+    public string? Fingerprint { get; set { field = value; MarkAssigned(); } }
 }
