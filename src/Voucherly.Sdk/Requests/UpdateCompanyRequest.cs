@@ -19,4 +19,9 @@ public class UpdateCompanyRequest : VoucherlyObject
     /// The ID of the Company in your own system. Null removes it. Another Company with the same reference answers 409.
     /// </summary>
     public string? ReferenceId { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// Only the keys passed change, and the others stay. An empty value removes its key, and null removes every key. The Company keeps at most 10 keys once merged, and two keys that differ only in case are one key.
+    /// </summary>
+    public Dictionary<string, string>? Metadata { get; set { field = value; MarkAssigned(); } }
 }

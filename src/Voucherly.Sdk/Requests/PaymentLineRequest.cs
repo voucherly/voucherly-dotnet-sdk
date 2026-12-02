@@ -46,4 +46,9 @@ public class PaymentLineRequest : VoucherlyObject
     public PaymentLineRequestProduct? Product { get; set { field = value; MarkAssigned(); } }
 
     public List<PaymentLineModifier>? Modifiers { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// Only on a line whose <c>productId</c> is a voucher of your catalogue. When the payment is confirmed, the line issues one voucher per unit, each with its own code and QR, emailed as a PDF to the customer. A voucher line is never food, so meal vouchers cannot pay for it, and a voucher with tariffs takes exactly one of them in <c>modifiers</c>.
+    /// </summary>
+    public PaymentLineRequestGiftCard? GiftCard { get; set { field = value; MarkAssigned(); } }
 }

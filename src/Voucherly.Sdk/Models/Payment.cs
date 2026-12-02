@@ -27,6 +27,11 @@ public class Payment : VoucherlyObject
     /// </summary>
     public string? ExternalOrderId { get; set { field = value; MarkAssigned(); } }
 
+    /// <summary>
+    /// Whether the customer can apply promotion codes, loyalty card coupons and loyalty rewards on the Checkout page. Codes sent in <c>discounts</c> at creation apply either way.
+    /// </summary>
+    public bool AllowPromotions { get; set { field = value; MarkAssigned(); } }
+
     /// <remarks>One of the <see cref="PaymentMode"/> values.</remarks>
     public string? Mode { get; set { field = value; MarkAssigned(); } }
 

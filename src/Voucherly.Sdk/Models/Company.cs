@@ -33,11 +33,6 @@ public class Company : VoucherlyObject
     public string? Name { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// The percentage applied to catalogue prices for this Company. Positive values raise them, negative values lower them.
-    /// </summary>
-    public int PriceAdjustmentPercentage { get; set { field = value; MarkAssigned(); } }
-
-    /// <summary>
     /// The prepaid policy applied to the Customers of this Company.
     /// </summary>
     public PrepaidPolicy? PrepaidPolicy { get; set { field = value; MarkAssigned(); } }
@@ -52,4 +47,9 @@ public class Company : VoucherlyObject
     /// An array of delivery addresses associated with this Company. Each address can have specific delivery fees and store information.
     /// </summary>
     public List<CompanyAddress>? Addresses { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The fields of the Company, as you set them. A key the merchant declared in the Dashboard has the type declared there, any other key is text, and segments can filter Customers by the fields of their Company.
+    /// </summary>
+    public Dictionary<string, string>? Metadata { get; set { field = value; MarkAssigned(); } }
 }

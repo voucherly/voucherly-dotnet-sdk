@@ -113,9 +113,14 @@ public class Transaction : VoucherlyObject
     public int RefundedAmount { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// The date and time the transaction was paid, in UTC.
+    /// The date and time the transaction was paid (authorized), in UTC. With a delayed capture the money moves later, at <c>confirmedOnUtc</c>.
     /// </summary>
     public DateTimeOffset? PaidOnUtc { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The date and time the transaction was confirmed (captured), in UTC. Equal to <c>paidOnUtc</c> when the gateway captures at payment time, null until the capture and on a transaction that was never captured.
+    /// </summary>
+    public DateTimeOffset? ConfirmedOnUtc { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
     /// The currency code for this transaction (e.g., "EUR", "USD").
