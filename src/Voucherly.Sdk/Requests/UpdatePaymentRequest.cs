@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace Voucherly.Sdk.Requests;
 
 /// <summary>
@@ -25,7 +23,7 @@ public class UpdatePaymentRequest : VoucherlyObject
     /// <summary>
     /// Merged key by key into the metadata of the Payment. A key you send takes its value, an empty value removes the key, and the keys you don't send stay. The Payment holds up to 10 keys once merged.
     /// </summary>
-    public Dictionary<string, JsonElement>? Metadata { get; set { field = value; MarkAssigned(); } }
+    public Dictionary<string, string>? Metadata { get; set { field = value; MarkAssigned(); } }
 
     public UpdatePaymentRequestCustomer? Customer { get; set { field = value; MarkAssigned(); } }
 

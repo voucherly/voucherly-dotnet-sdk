@@ -20,6 +20,7 @@
     "create-payment": "Payments.CreateAsync",
     "quote-payment": "Payments.QuoteAsync",
     "retrieve-payment": "Payments.RetrieveAsync",
+    "update-payment": "Payments.UpdateAsync",
     "confirm-payment": "Payments.ConfirmAsync",
     "refund-payment": "Payments.RefundAsync",
     "void-payment": "Payments.VoidAsync",

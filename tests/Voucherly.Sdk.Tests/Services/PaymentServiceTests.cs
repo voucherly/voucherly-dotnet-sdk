@@ -18,6 +18,8 @@ public class PaymentServiceTests : ServiceTestBase
 
     public static TheoryData<string> CreateExamples() => [.. SpecExamples.RequestExamples("create-payment").Keys];
 
+    public static TheoryData<string> UpdateExamples() => [.. SpecExamples.RequestExamples("update-payment").Keys];
+
     public static TheoryData<string> ConfirmExamples() => [.. SpecExamples.RequestExamples("confirm-payment").Keys];
 
     public static TheoryData<string> RefundExamples() => [.. SpecExamples.RequestExamples("refund-payment").Keys];
@@ -68,6 +70,50 @@ public class PaymentServiceTests : ServiceTestBase
         await Client.Payments.RetrieveAsync(PaymentId);
 
         AssertOperation("retrieve-payment", PathId).Headers.ContainsKey("Voucherly-Wait-Time").ShouldBeFalse();
+    }
+
+    [Theory]
+    [MemberData(nameof(UpdateExamples))]
+    public async Task Update(string example)
+    {
+        var json = RespondWithSample("update-payment");
+        var body = SpecExamples.RequestExamples("update-payment")[example];
+
+        var payment = await Client.Payments.UpdateAsync(PaymentId, Deserialize<UpdatePaymentRequest>(body));
+
+        AssertOperation("update-payment", PathId, body: body);
+        AssertReadsEveryMember(json, payment);
+    }
+
+    [Fact]
+    public async Task UpdateSendsOnlyTheAssignedFieldsAndAnExplicitNull()
+    {
+        RespondWithSample("update-payment");
+
+        await Client.Payments.UpdateAsync(PaymentId, new UpdatePaymentRequest { ReferenceId = "ORDER-10045", StoreId = null });
+
+        AssertOperation("update-payment", PathId, body: JsonNode.Parse("""{"referenceId":"ORDER-10045","storeId":null}"""));
+    }
+
+    [Fact]
+    public async Task UpdateOfAPaymentTheCustomerIsPayingConflicts()
+    {
+        Handler.Respond(HttpStatusCode.Conflict, """{"title":"You can't update the payment because the customer is paying it.","status":409,"code":"PAYMENT_IN_PROGRESS"}""");
+
+        var exception = await Should.ThrowAsync<ConflictException>(() => Client.Payments.UpdateAsync(PaymentId, new UpdatePaymentRequest()));
+
+        exception.ErrorCode.ShouldBe("PAYMENT_IN_PROGRESS");
+    }
+
+    [Fact]
+    public async Task UpdateOfAFieldThePaymentDoesNotLetChangeNamesTheField()
+    {
+        Handler.Respond(HttpStatusCode.UnprocessableEntity, """{"title":"You can't change the lines of this payment.","status":422,"code":"PAYMENT_NOT_CHANGEABLE","parameter":"Lines"}""");
+
+        var exception = await Should.ThrowAsync<UnprocessableEntityException>(() => Client.Payments.UpdateAsync(PaymentId, new UpdatePaymentRequest()));
+
+        exception.ErrorCode.ShouldBe("PAYMENT_NOT_CHANGEABLE");
+        exception.Parameter.ShouldBe("Lines");
     }
 
     [Theory]
