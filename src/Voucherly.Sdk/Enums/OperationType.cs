@@ -1,7 +1,7 @@
 namespace Voucherly.Sdk.Enums;
 
 /// <summary>
-/// The kind of operation performed on a Transaction.
+/// The kind of operation performed on a Transaction. <c>AuthorizationExpired</c> is the payment gateway releasing an authorization nobody captured in time.
 /// </summary>
 public static class OperationType
 {
@@ -12,4 +12,6 @@ public static class OperationType
     public const string Cancel = "Cancel";
 
     public const string Reverse = "Reverse";
+
+    public const string AuthorizationExpired = "AuthorizationExpired";
 }

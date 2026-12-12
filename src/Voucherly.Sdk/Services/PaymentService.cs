@@ -23,6 +23,13 @@ public interface IPaymentService
     Task<Payment> RetrieveAsync(string id, RetrievePaymentParams? parameters = null, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Update a Payment.
+    /// Changes a Payment you created. The fields you leave out stay as they are.
+    /// <c>lines</c>, <c>customer</c>, the store and <c>referenceId</c> change only while the Payment is <c>Requested</c> and the customer has not started paying it. <c>metadata</c> changes in any status.
+    /// </summary>
+    Task<Payment> UpdateAsync(string id, UpdatePaymentRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Confirm a Payment.
     /// Captures a <c>Paid</c> Payment.
     /// Send the lines actually delivered, or the final and food amounts, and Voucherly decides how much to capture, void or give back on each transaction.
@@ -72,6 +79,12 @@ internal sealed class PaymentService(ApiRequestor requestor) : ServiceBase(reque
 
     public Task<Payment> RetrieveAsync(string id, RetrievePaymentParams? parameters = null, CancellationToken cancellationToken = default) =>
         Requestor.SendAsync<Payment>(HttpMethod.Get, Path("/v1/payments/{0}", id), null, parameters, cancellationToken);
+
+    public Task<Payment> UpdateAsync(string id, UpdatePaymentRequest request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return Requestor.SendAsync<Payment>(HttpMethod.Patch, Path("/v1/payments/{0}", id), request, null, cancellationToken);
+    }
 
     public Task<Payment> ConfirmAsync(string id, ConfirmPaymentRequest? request = null, CancellationToken cancellationToken = default) =>
         Requestor.SendAsync<Payment>(HttpMethod.Post, Path("/v1/payments/{0}/confirm", id), request, null, cancellationToken);

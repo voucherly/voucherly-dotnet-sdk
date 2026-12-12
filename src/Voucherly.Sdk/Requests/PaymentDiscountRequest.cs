@@ -13,7 +13,7 @@ public class PaymentDiscountRequest : VoucherlyObject
     public string? DiscountDescription { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// A positive integer in cents taken off the subtotal, the sum of the lines after their own discounts. Voucherly spreads it on every line except gifts, in proportion to their amount, to split it by VAT rate on the receipt and between food and non-food. Required unless the discount carries a <c>couponCode</c>.
+    /// A positive integer in cents taken off the subtotal, the sum of the lines after their own discounts. Voucherly spreads it on every line except gifts, in proportion to their amount, to split it by VAT rate on the receipt and between food and non-food. Required unless the discount carries a <c>couponCode</c>. The <c>amount</c> of all the discounts adds up to at most the sum of the lines after their own discounts, or the Payment is refused with a 400 whose <c>parameter</c> is <c>Discounts</c>.
     /// </summary>
     public int? Amount { get; set { field = value; MarkAssigned(); } }
 

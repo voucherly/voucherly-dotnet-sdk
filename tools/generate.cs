@@ -468,8 +468,13 @@ sealed class Generator(JsonObject spec)
                     ? new($"List<{item.Class}>?", Class: item.Class)
                     : new($"List<{item.Net.TrimEnd('?')}>?", ItemEnum: item.Enum);
             case "object":
-                return detail["properties"] is not null
-                    ? new(className + Pascal(jsonName) + "?", Class: className + Pascal(jsonName))
+                if (detail["properties"] is not null)
+                {
+                    return new(className + Pascal(jsonName) + "?", Class: className + Pascal(jsonName));
+                }
+
+                return detail["additionalProperties"] is JsonObject values && Type(values) == "string"
+                    ? new("Dictionary<string, string>?")
                     : new("Dictionary<string, JsonElement>?");
             case "string":
                 return detail["format"]?.GetValue<string>() switch

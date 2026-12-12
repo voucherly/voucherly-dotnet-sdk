@@ -34,6 +34,11 @@ public class PaymentLine : VoucherlyObject
     public int SubtotalDiscountAmount { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
+    /// The discounts of <c>level</c> <c>Line</c> inside <c>discountAmount</c>, each with what it takes off this line. What <c>discountAmount</c> holds beyond them is the discount the caller sent on the line.
+    /// </summary>
+    public List<PaymentLineDiscounts>? Discounts { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
     /// <c>unitAmount</c> times <c>quantity</c>, in cents. Compute it from those two instead.
     /// </summary>
     [Obsolete("unitAmount times quantity, in cents. Compute it from those two instead.")]

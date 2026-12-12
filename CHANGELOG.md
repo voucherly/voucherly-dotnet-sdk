@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 - 2026-12-12
+
+- `Payments.UpdateAsync` changes the lines, discounts, store, customer, `ReferenceId` and metadata of a Payment, with `UpdatePaymentRequest`: only the fields you assign are sent, and an explicit `null` on `StoreId` takes the store away.
+- `PaymentGatewayInclude.Methods` returns the modalities of each payment gateway in `PaymentGateway.Methods`, as `PaymentGatewayMethod`; `CheckoutName` and `CheckoutImages` on both.
+- `Metadata` on `Company`, `CreateCompanyRequest` and `UpdateCompanyRequest`. A `CreateCompanyRequest` with a `ReferenceId` already in use updates that Company instead of failing.
+- `Company` on `CreateCustomerRequest` and `UpdateCustomerRequest`, and `RegisteredAt` on `UpdateCustomerRequest`.
+- `AllowPromotions` on `CreatePaymentRequest` and `Payment`, `PaymentQuote.SubtotalAmount`, and `PaymentLine.Discounts`, the share of each discount on the line.
+- `PaymentLineRequest.GiftCard`, the dedication and recipients of the vouchers a line issues.
+- `CreditCardInfo.Fingerprint`, `Transaction.ConfirmedOnUtc`, `PrepaidPolicy.HidesPrices` and `OperationType.AuthorizationExpired`.
+- `Company.PriceAdjustmentPercentage` is removed: the API no longer returns it.
+
 ## 2.1.0 - 2026-11-03
 
 - `Payments.QuoteAsync` prices the body of a Payment without creating it, and returns a `PaymentQuote`.
