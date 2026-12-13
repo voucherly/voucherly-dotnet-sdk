@@ -20,6 +20,16 @@ public class PaymentGatewayAndReportServiceTests : ServiceTestBase
     }
 
     [Fact]
+    public async Task ListPaymentGatewaysByStoreExternalIds()
+    {
+        RespondWithSample("list-payment-gateway");
+
+        await Client.PaymentGateways.ListAsync(new ListPaymentGatewayParams { StoreExternalId1 = "shop-1", StoreExternalId2 = "pos-2" });
+
+        AssertOperation("list-payment-gateway", query: "storeExternalId1=shop-1&storeExternalId2=pos-2");
+    }
+
+    [Fact]
     public async Task ListPaymentGatewaysWithoutParameters()
     {
         RespondWithSample("list-payment-gateway");
