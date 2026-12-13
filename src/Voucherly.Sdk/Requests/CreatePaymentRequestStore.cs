@@ -1,7 +1,7 @@
 namespace Voucherly.Sdk.Requests;
 
 /// <summary>
-/// The store the Payment belongs to, identified by your own identifiers. When no store matches, Voucherly creates one on the fly.
+/// The store the Payment belongs to, identified by your own identifiers: by <c>externalId1</c> first, then by <c>externalId2</c> when <c>externalId1</c> is missing or matches no store. When no store matches, Voucherly creates one on the fly.
 /// </summary>
 public class CreatePaymentRequestStore : VoucherlyObject
 {
