@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 - 2026-12-13
+
+- `ListPaymentGatewayParams.StoreExternalId1` and `StoreExternalId2` list the PaymentGateways of a Store you know only by your own identifiers, looked up as on Payment creation.
+- `PaymentGatewayList.PaymentGatewayConfigurationId` and `StoreId` say which configuration and which Store the list was resolved for.
+- `PaymentGateways.ListAsync` throws `NotFoundException` when the Store or the configuration you name does not exist.
+
 ## 2.2.0 - 2026-12-12
 
 - `Payments.UpdateAsync` changes the lines, discounts, store, customer, `ReferenceId` and metadata of a Payment, with `UpdatePaymentRequest`: only the fields you assign are sent, and an explicit `null` on `StoreId` takes the store away.
