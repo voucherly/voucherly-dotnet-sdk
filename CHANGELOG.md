@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 - 2026-12-17
+
+- `BillingDetails` and `ShippingDetails` on `CreatePaymentRequest`, `UpdatePaymentRequest` and `Payment`: the billing and delivery details of the order, with a `PaymentAddress`. On `UpdatePaymentRequest` each replaces the details of the Payment whole, and an explicit `null` takes them away.
+- `BillingDetails` is a `PaymentBillingDetails`, which also carries the invoice data `TaxCode`, `VatNumber`, `Sdi` and `Pec`. With the invoice on request, a `TaxCode` or a `VatNumber` asks for the invoice instead of the scontrino. `ShippingDetails` is a `PaymentContactDetails`.
+- `Payment.Invoice`, a `PaymentInvoice`: `Availability` says whether your checkout should collect the invoice data (`InvoiceAvailability`), `Requested` whether the Payment asks for an invoice, and `Problem` what in the billing details keeps it from being issued (`InvoiceProblem`).
+- `CreditCardInfo.ExpirationMonth` and `ExpirationYear` are `int?`: they are `null` when the payment gateway did not report the expiration.
+- `CreatePaymentRequest.ShippingAddress` is `[Obsolete]`: send `ShippingDetails` instead.
+
 ## 2.3.0 - 2026-12-13
 
 - `ListPaymentGatewayParams.StoreExternalId1` and `StoreExternalId2` list the PaymentGateways of a Store you know only by your own identifiers, looked up as on Payment creation.

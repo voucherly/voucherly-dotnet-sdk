@@ -113,6 +113,8 @@ sealed class Generator(JsonObject spec)
         ["Customers.ConsentRequest.channel"] = "ConsentChannel",
         ["Customers.ConsentRequest.source"] = "ConsentSource",
         ["Payments.PaymentDiscount.level"] = "DiscountLevel",
+        ["Payments.PaymentInvoice.availability"] = "InvoiceAvailability",
+        ["Payments.PaymentInvoice.problem"] = "InvoiceProblem",
     };
 
     private static readonly Dictionary<string, string> IncludeEnums = new()

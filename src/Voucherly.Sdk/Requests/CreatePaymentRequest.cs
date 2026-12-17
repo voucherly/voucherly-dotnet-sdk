@@ -1,4 +1,5 @@
 using Voucherly.Sdk.Enums;
+using Voucherly.Sdk.Models;
 
 namespace Voucherly.Sdk.Requests;
 
@@ -155,7 +156,18 @@ public class CreatePaymentRequest : VoucherlyObject
     public string? Country { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// Purchase shipping address.
+    /// Purchase shipping address, as free text. Send <c>shippingDetails</c> instead.
     /// </summary>
+    [Obsolete("Purchase shipping address, as free text. Send shippingDetails instead.")]
     public string? ShippingAddress { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The billing details of the order. They are kept on the Payment and never copied to the Customer, and installment lenders such as FLOA read them before the Customer's own details. With invoicing on, they are also whom the invoice goes to, and the payment page does not ask the customer for them again.
+    /// </summary>
+    public PaymentBillingDetails? BillingDetails { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The delivery details of the order. They are kept on the Payment and never copied to the Customer. Leave them out when the order is not shipped.
+    /// </summary>
+    public PaymentContactDetails? ShippingDetails { get; set { field = value; MarkAssigned(); } }
 }

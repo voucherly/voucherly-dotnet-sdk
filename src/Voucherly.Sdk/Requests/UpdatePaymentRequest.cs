@@ -1,3 +1,5 @@
+using Voucherly.Sdk.Models;
+
 namespace Voucherly.Sdk.Requests;
 
 /// <summary>
@@ -33,4 +35,14 @@ public class UpdatePaymentRequest : VoucherlyObject
     public string? StoreId { get; set { field = value; MarkAssigned(); } }
 
     public CreatePaymentRequestStore? Store { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The billing details of the order. They replace the ones of the Payment whole, and <c>null</c> takes them away. With the invoice on request, a <c>taxCode</c> or a <c>vatNumber</c> asks for the invoice instead of the scontrino, and leaving both out goes back to the scontrino.
+    /// </summary>
+    public PaymentBillingDetails? BillingDetails { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
+    /// The delivery details of the order. They replace the ones of the Payment whole, and <c>null</c> takes them away.
+    /// </summary>
+    public PaymentContactDetails? ShippingDetails { get; set { field = value; MarkAssigned(); } }
 }
