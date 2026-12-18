@@ -16,6 +16,7 @@ public class SchemaCoverageTests : ServiceTestBase
     {
         ["CompanyAddressForExternalApi"] = "CompanyAddress",
         ["PaymentGateways.GetPaymentGatewaysResponse"] = "PaymentGatewayList",
+        ["Payments.InvoiceAvailability"] = "PaymentGatewayListInvoice",
         ["PaginationResponse"] = "Pagination",
     };
 
@@ -34,8 +35,8 @@ public class SchemaCoverageTests : ServiceTestBase
         ["Customers.ConsentRequest.channel"] = "ConsentChannel",
         ["Customers.ConsentRequest.source"] = "ConsentSource",
         ["Payments.PaymentDiscount.level"] = "DiscountLevel",
-        ["Payments.PaymentInvoice.availability"] = "InvoiceAvailability",
-        ["Payments.PaymentInvoice.problem"] = "InvoiceProblem",
+        ["Payments.InvoiceAvailability.availability"] = "InvoiceAvailability",
+        ["Payments.PaymentInvoice.missing"] = "InvoiceMissingData",
     };
 
     private static readonly Dictionary<string, string> IncludeEnums = new()

@@ -111,7 +111,7 @@ public class CreatePaymentRequest : VoucherlyObject
     public CreatePaymentRequestStore? Store { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// Transactions to prepare on the Payment, each bound to a specific payment gateway. Use it to charge a gateway server-side instead of letting the customer pick one on the Checkout page.
+    /// Transactions to prepare on the Payment, each bound to a specific payment gateway. Use it to charge a gateway server-side instead of letting the customer pick one on the Checkout page. When the Merchant issues an invoice for the Payment and <c>billingDetails</c> lack data for it, the Payment is created and the transaction fails with <c>INVOICE_DATA_REQUIRED</c>, listing the data in <c>missing</c> as <c>invoice.missing</c> of the Payment does.
     /// </summary>
     public List<CreatePaymentRequestTransaction>? Transactions { get; set { field = value; MarkAssigned(); } }
 
@@ -162,7 +162,7 @@ public class CreatePaymentRequest : VoucherlyObject
     public string? ShippingAddress { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// The billing details of the order. They are kept on the Payment and never copied to the Customer, and installment lenders such as FLOA read them before the Customer's own details. With invoicing on, they are also whom the invoice goes to, and the payment page does not ask the customer for them again.
+    /// The billing details of the order. They are kept on the Payment and never copied to the Customer, and installment lenders such as FLOA read them before the Customer's own details. With invoicing on, they are also whom the invoice goes to. Where the Merchant offers the invoice at checkout (<c>invoice</c> of <c>GET /v1/payment_gateways</c> is <c>onRequest</c> or <c>required</c>), a <c>taxCode</c> or a <c>vatNumber</c> asks for it, and the billing details must then make one, or the request fails with <c>VALIDATION_ERROR</c> on the field to fix. The payment page shows them in its invoice form, where the customer can still correct them.
     /// </summary>
     public PaymentBillingDetails? BillingDetails { get; set { field = value; MarkAssigned(); } }
 

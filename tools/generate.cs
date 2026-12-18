@@ -87,6 +87,7 @@ sealed class Generator(JsonObject spec)
     {
         ["CompanyAddressForExternalApi"] = "CompanyAddress",
         ["PaymentGateways.GetPaymentGatewaysResponse"] = "PaymentGatewayList",
+        ["Payments.InvoiceAvailability"] = "PaymentGatewayListInvoice",
     };
 
     // Schemas that are not classes of their own: Id is a string, Metadata a map, the problem details are read by the exceptions.
@@ -113,8 +114,8 @@ sealed class Generator(JsonObject spec)
         ["Customers.ConsentRequest.channel"] = "ConsentChannel",
         ["Customers.ConsentRequest.source"] = "ConsentSource",
         ["Payments.PaymentDiscount.level"] = "DiscountLevel",
-        ["Payments.PaymentInvoice.availability"] = "InvoiceAvailability",
-        ["Payments.PaymentInvoice.problem"] = "InvoiceProblem",
+        ["Payments.InvoiceAvailability.availability"] = "InvoiceAvailability",
+        ["Payments.PaymentInvoice.missing"] = "InvoiceMissingData",
     };
 
     private static readonly Dictionary<string, string> IncludeEnums = new()

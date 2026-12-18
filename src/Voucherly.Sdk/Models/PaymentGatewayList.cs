@@ -16,6 +16,11 @@ public class PaymentGatewayList : VoucherlyObject
     public string? StoreId { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
+    /// The invoice a new Payment of the Merchant would offer, so your checkout can show its invoice fields before the Payment exists. It depends on the Merchant and the environment only, not on the configuration or the Store.
+    /// </summary>
+    public PaymentGatewayListInvoice? Invoice { get; set { field = value; MarkAssigned(); } }
+
+    /// <summary>
     /// An array of PaymentGateway objects representing all available PaymentGateways.
     /// </summary>
     public List<PaymentGateway>? Items { get; set { field = value; MarkAssigned(); } }
