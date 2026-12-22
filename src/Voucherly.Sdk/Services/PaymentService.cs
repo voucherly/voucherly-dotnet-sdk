@@ -12,10 +12,15 @@ public interface IPaymentService
     Task<Payment> CreateAsync(CreatePaymentRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Quote a Payment.
-    /// Prices the body of a Payment without creating it.
+    /// Check out a Payment.
+    /// Answers what the Payment Component would offer to pay a Payment built from this body, without creating it: the payment methods it would show, the customer's credit and prepaid amount, the amounts priced as on creation and whether an invoice is offered.
     /// </summary>
-    Task<PaymentQuote> QuoteAsync(CreatePaymentRequest request, CancellationToken cancellationToken = default);
+    Task<PaymentCheckout> CheckoutAsync(PaymentCheckoutRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Retrieve the checkout of a Payment.
+    /// </summary>
+    Task<PaymentCheckout> RetrieveCheckoutAsync(string id, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Retrieve a Payment.
@@ -71,11 +76,14 @@ internal sealed class PaymentService(ApiRequestor requestor) : ServiceBase(reque
         return Requestor.SendAsync<Payment>(HttpMethod.Post, "/v1/payments", request, null, cancellationToken);
     }
 
-    public Task<PaymentQuote> QuoteAsync(CreatePaymentRequest request, CancellationToken cancellationToken = default)
+    public Task<PaymentCheckout> CheckoutAsync(PaymentCheckoutRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        return Requestor.SendAsync<PaymentQuote>(HttpMethod.Post, "/v1/payments/quote", request, null, cancellationToken);
+        return Requestor.SendAsync<PaymentCheckout>(HttpMethod.Post, "/v1/payments/checkout", request, null, cancellationToken);
     }
+
+    public Task<PaymentCheckout> RetrieveCheckoutAsync(string id, CancellationToken cancellationToken = default) =>
+        Requestor.SendAsync<PaymentCheckout>(HttpMethod.Get, Path("/v1/payments/{0}/checkout", id), null, null, cancellationToken);
 
     public Task<Payment> RetrieveAsync(string id, RetrievePaymentParams? parameters = null, CancellationToken cancellationToken = default) =>
         Requestor.SendAsync<Payment>(HttpMethod.Get, Path("/v1/payments/{0}", id), null, parameters, cancellationToken);

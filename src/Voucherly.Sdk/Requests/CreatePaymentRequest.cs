@@ -162,7 +162,7 @@ public class CreatePaymentRequest : VoucherlyObject
     public string? ShippingAddress { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// The billing details of the order. They are kept on the Payment and never copied to the Customer, and installment lenders such as FLOA read them before the Customer's own details. With invoicing on, they are also whom the invoice goes to. Where the Merchant offers the invoice at checkout (<c>invoice</c> of <c>GET /v1/payment_gateways</c> is <c>onRequest</c> or <c>required</c>), a <c>taxCode</c> or a <c>vatNumber</c> asks for it, and the billing details must then make one, or the request fails with <c>VALIDATION_ERROR</c> on the field to fix. The payment page shows them in its invoice form, where the customer can still correct them.
+    /// The billing details of the order. They are kept on the Payment and never copied to the Customer, and installment lenders such as FLOA read them before the Customer's own details. With invoicing on, they are also whom the invoice goes to. Where the Merchant offers the invoice at checkout (<c>invoice</c> of <c>POST /v1/payments/checkout</c> is <c>onRequest</c> or <c>required</c>), a <c>taxCode</c> or a <c>vatNumber</c> asks for it, and the billing details must then make one, or the request fails with <c>VALIDATION_ERROR</c> on the field to fix. The payment page shows them in its invoice form, where the customer can still correct them.
     /// </summary>
     public PaymentBillingDetails? BillingDetails { get; set { field = value; MarkAssigned(); } }
 

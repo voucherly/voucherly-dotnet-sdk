@@ -17,6 +17,7 @@ public class SchemaCoverageTests : ServiceTestBase
         ["CompanyAddressForExternalApi"] = "CompanyAddress",
         ["PaymentGateways.GetPaymentGatewaysResponse"] = "PaymentGatewayList",
         ["Payments.InvoiceAvailability"] = "PaymentGatewayListInvoice",
+        ["CheckoutPaymentRequest"] = "PaymentCheckoutRequest",
         ["PaginationResponse"] = "Pagination",
     };
 
@@ -26,6 +27,8 @@ public class SchemaCoverageTests : ServiceTestBase
         ["Customers.Packaging.type"] = "PackagingType",
         ["CreatePaymentRequest.completionMode"] = "CompletionMode",
         ["CreatePaymentRequest.exceedingAmountMode"] = "ExceedingAmountMode",
+        ["CheckoutPaymentRequest.completionMode"] = "CompletionMode",
+        ["CheckoutPaymentRequest.exceedingAmountMode"] = "ExceedingAmountMode",
         ["Stores.StoreStatus.status"] = "StoreStatusValue",
         ["Customers.Origin.type"] = "CustomerOriginType",
         ["CreateCustomerRequest.origin"] = "CustomerOriginRequest",
@@ -35,6 +38,7 @@ public class SchemaCoverageTests : ServiceTestBase
         ["Customers.ConsentRequest.channel"] = "ConsentChannel",
         ["Customers.ConsentRequest.source"] = "ConsentSource",
         ["Payments.PaymentDiscount.level"] = "DiscountLevel",
+        ["Payments.PaymentDiscount.origin"] = "DiscountOrigin",
         ["Payments.InvoiceAvailability.availability"] = "InvoiceAvailability",
         ["Payments.PaymentInvoice.missing"] = "InvoiceMissingData",
     };

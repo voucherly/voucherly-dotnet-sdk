@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.6.0 - 2026-12-22
+
+- `Payments.CheckoutAsync` answers what the Payment Component would offer to pay a Payment built from a `PaymentCheckoutRequest`, without creating it: a `PaymentCheckout` with the payment gateways it would show, as `CheckoutPaymentGateway`, the customer's credit (`CheckoutWallet`) and prepaid amount (`CheckoutPrepaid`), the amounts (`PaymentCheckoutAmounts`), the lines, the discounts and the invoice availability. No property is required, and an empty request returns the catalog of the configuration.
+- `Payments.RetrieveCheckoutAsync` answers the same for what is left to pay of a saved Payment, and throws `ConflictException` with `PAYMENT_CLOSED` when the Payment is no longer requested.
+- `Payments.QuoteAsync` and `PaymentQuote` are removed, because the API no longer has the operation: call `CheckoutAsync` instead.
+- `PaymentGatewayList.Invoice`, `StoreId` and `PaymentGatewayConfigurationId` are removed, because the API no longer returns them: read them from `CheckoutAsync`.
+- `PaymentDiscountRequest.Promotion`, a `PaymentDiscountPromotion` with `ExternalId`, `Name`, `Description` and `Code`, names the promotion of your system behind a discount. It replaces `DiscountName` and `DiscountDescription`, which are removed.
+- `ConfirmPaymentRequest.Discounts`, as `ConfirmPaymentRequestDiscount`: with `Lines`, what each discount you declared with a `promotion.externalId` takes off the order once it is changed. A missing or extra one fails with `DISCOUNTS_MISMATCH`.
+- `PaymentDiscount.Origin` says who prices the discount again when the order changes (`DiscountOrigin`: `Creator`, `Coupon`, `LoyaltySystem`), and `ConfirmedAmount` what it is worth after a confirmation with lines.
+
 ## 2.5.0 - 2026-12-18
 
 - `PaymentGatewayList.Invoice`, a `PaymentGatewayListInvoice`: `Availability` (`InvoiceAvailability`) says whether your checkout should collect the invoice data, before any Payment exists.
