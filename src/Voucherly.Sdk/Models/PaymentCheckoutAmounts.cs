@@ -1,9 +1,9 @@
 namespace Voucherly.Sdk.Models;
 
 /// <summary>
-/// What a Payment created from the same body would cost. Nothing is created.
+/// The amounts of a Payment, in cents.
 /// </summary>
-public class PaymentQuote : VoucherlyObject
+public class PaymentCheckoutAmounts : VoucherlyObject
 {
     /// <summary>
     /// In cents, the sum of the lines before any discount.
@@ -21,7 +21,7 @@ public class PaymentQuote : VoucherlyObject
     public int DiscountAmount { get; set { field = value; MarkAssigned(); } }
 
     /// <summary>
-    /// In cents, what the customer would pay.
+    /// In cents, what the customer pays.
     /// </summary>
     public int FinalAmount { get; set { field = value; MarkAssigned(); } }
 
@@ -29,8 +29,4 @@ public class PaymentQuote : VoucherlyObject
     /// In cents, the part of <c>finalAmount</c> that meal vouchers can pay.
     /// </summary>
     public int FoodAmount { get; set { field = value; MarkAssigned(); } }
-
-    public List<PaymentLine>? Lines { get; set { field = value; MarkAssigned(); } }
-
-    public List<PaymentDiscount>? Discounts { get; set { field = value; MarkAssigned(); } }
 }
