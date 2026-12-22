@@ -18,6 +18,8 @@ public class PaymentServiceTests : ServiceTestBase
 
     public static TheoryData<string> CreateExamples() => [.. SpecExamples.RequestExamples("create-payment").Keys];
 
+    public static TheoryData<string> CheckoutExamples() => [.. SpecExamples.RequestExamples("checkout-payment").Keys];
+
     public static TheoryData<string> UpdateExamples() => [.. SpecExamples.RequestExamples("update-payment").Keys];
 
     public static TheoryData<string> ConfirmExamples() => [.. SpecExamples.RequestExamples("confirm-payment").Keys];
@@ -38,16 +40,28 @@ public class PaymentServiceTests : ServiceTestBase
         payment.Transactions.ShouldNotBeNull()[0].ShouldBeOfType<Transaction>();
     }
 
-    [Fact]
-    public async Task Quote()
+    [Theory]
+    [MemberData(nameof(CheckoutExamples))]
+    public async Task Checkout(string example)
     {
-        var json = RespondWithSample("quote-payment");
-        var body = SpecExamples.RequestExamples("create-payment")["Company from your system"];
+        var json = RespondWithSample("checkout-payment");
+        var body = SpecExamples.RequestExamples("checkout-payment")[example];
 
-        var quote = await Client.Payments.QuoteAsync(Deserialize<CreatePaymentRequest>(body));
+        var checkout = await Client.Payments.CheckoutAsync(Deserialize<PaymentCheckoutRequest>(body));
 
-        AssertOperation("quote-payment", body: body);
-        AssertReadsEveryMember(json, quote);
+        AssertOperation("checkout-payment", body: body);
+        AssertReadsEveryMember(json, checkout);
+    }
+
+    [Fact]
+    public async Task RetrieveCheckout()
+    {
+        var json = RespondWithSample("retrieve-payment-checkout");
+
+        var checkout = await Client.Payments.RetrieveCheckoutAsync(PaymentId);
+
+        AssertOperation("retrieve-payment-checkout", PathId);
+        AssertReadsEveryMember(json, checkout);
     }
 
     [Fact]

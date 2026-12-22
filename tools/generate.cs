@@ -88,6 +88,7 @@ sealed class Generator(JsonObject spec)
         ["CompanyAddressForExternalApi"] = "CompanyAddress",
         ["PaymentGateways.GetPaymentGatewaysResponse"] = "PaymentGatewayList",
         ["Payments.InvoiceAvailability"] = "PaymentGatewayListInvoice",
+        ["CheckoutPaymentRequest"] = "PaymentCheckoutRequest",
     };
 
     // Schemas that are not classes of their own: Id is a string, Metadata a map, the problem details are read by the exceptions.
@@ -105,6 +106,8 @@ sealed class Generator(JsonObject spec)
         ["Customers.Packaging.type"] = "PackagingType",
         ["CreatePaymentRequest.completionMode"] = "CompletionMode",
         ["CreatePaymentRequest.exceedingAmountMode"] = "ExceedingAmountMode",
+        ["CheckoutPaymentRequest.completionMode"] = "CompletionMode",
+        ["CheckoutPaymentRequest.exceedingAmountMode"] = "ExceedingAmountMode",
         ["Stores.StoreStatus.status"] = "StoreStatusValue",
         ["Customers.Origin.type"] = "CustomerOriginType",
         ["CreateCustomerRequest.origin"] = "CustomerOriginRequest",
@@ -114,6 +117,7 @@ sealed class Generator(JsonObject spec)
         ["Customers.ConsentRequest.channel"] = "ConsentChannel",
         ["Customers.ConsentRequest.source"] = "ConsentSource",
         ["Payments.PaymentDiscount.level"] = "DiscountLevel",
+        ["Payments.PaymentDiscount.origin"] = "DiscountOrigin",
         ["Payments.InvoiceAvailability.availability"] = "InvoiceAvailability",
         ["Payments.PaymentInvoice.missing"] = "InvoiceMissingData",
     };
@@ -285,8 +289,13 @@ sealed class Generator(JsonObject spec)
 
     private void AddClass(string name, string schemaKey, JsonObject schema)
     {
-        if (_classes.ContainsKey(name))
+        if (_classes.TryGetValue(name, out var existing))
         {
+            if (existing.SchemaKey != schemaKey)
+            {
+                throw new InvalidOperationException($"The schemas {existing.SchemaKey} and {schemaKey} are both named {name}: name one of them in Renames.");
+            }
+
             return;
         }
 
